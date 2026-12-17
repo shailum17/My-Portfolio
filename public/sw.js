@@ -9,7 +9,7 @@ const urlsToCache = [
   '/assets/video.mp4',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/Favicon.svg',
+  '/assets/Favicon.png',
   '/assets/education/bg.png'
 ];
 
