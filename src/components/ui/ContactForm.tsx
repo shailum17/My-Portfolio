@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 
 export default function ContactForm() {
@@ -11,7 +11,7 @@ export default function ContactForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7, type: "spring" }}
-      onSubmit={e => {
+      onSubmit={(e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSent(true);
       }}

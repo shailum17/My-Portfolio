@@ -1,4 +1,4 @@
-import SocialLinks, { extendedSocialLinks } from '../ui/SocialLinks';
+import { extendedSocialLinks } from '../ui/SocialLinks';
 import ContactInfo, { defaultContactDetails } from '../ui/ContactInfo';
 
 export default function Footer() {

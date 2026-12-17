@@ -53,13 +53,10 @@ export default function LazyLoader({
   }, [threshold, rootMargin]);
 
   useEffect(() => {
-    if (isVisible) {
-      const timer = setTimeout(() => {
-        setIsLoaded(true);
-      }, delay);
+    if (!isVisible) return;
 
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => setIsLoaded(true), delay);
+    return () => clearTimeout(timer);
   }, [isVisible, delay]);
 
   return (

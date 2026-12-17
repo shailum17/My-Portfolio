@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const DOTS = 12; // Reduced from 20 for better performance
 const DOT_SIZE = 16; // Reduced from 18

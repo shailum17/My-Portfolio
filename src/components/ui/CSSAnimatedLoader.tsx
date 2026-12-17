@@ -1,5 +1,3 @@
-import React from 'react';
-
 const CSSAnimatedLoader = () => {
   return (
     <div className="css-loader-wrapper">

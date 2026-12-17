@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
  * 
  * Current Features:
  * - Lazy loading with Intersection Observer
- * - Blur placeholder while loading
+ * - Optional placeholder image while loading
  * - Explicit width/height to prevent CLS
  * - Support for priority (above-the-fold) images
  * - Error handling with fallback UI
@@ -80,24 +80,6 @@ function getModernImageSources(src: string) {
   };
 }
 
-/**
- * Generate blur placeholder as base64 SVG
- */
-function generateBlurPlaceholder(width: number, height: number): string {
-  const svg = `
-    <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#f3f4f6;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#e5e7eb;stop-opacity:1" />
-        </linearGradient>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#grad)"/>
-    </svg>
-  `;
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
-}
-
 export default function OptimizedImage({
   src,
   alt,
@@ -105,7 +87,7 @@ export default function OptimizedImage({
   height,
   className = '',
   placeholder,
-  fallback = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzY2NzM4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+',
+  fallback,
   priority = false,
   sizes = '100vw',
   onLoad,
@@ -115,9 +97,6 @@ export default function OptimizedImage({
   const [isVisible, setIsVisible] = useState(priority);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-  
-  // Generate blur placeholder if not provided
-  const blurPlaceholder = placeholder || generateBlurPlaceholder(width, height);
   
   // Generate responsive image sources
   const srcSet = generateSrcSet(src);
@@ -177,11 +156,11 @@ export default function OptimizedImage({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
-      {/* Blur placeholder - shown while loading */}
+      {/* Placeholder while loading */}
       {!isLoaded && isVisible && (
-        <div 
-          className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse"
-        />
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse">
+          {placeholder && <img src={placeholder} alt="" className="w-full h-full object-cover" />}
+        </div>
       )}
       
       {/* Responsive picture element with modern formats */}
@@ -225,7 +204,10 @@ export default function OptimizedImage({
       )}
       
       {/* Error state */}
-      {hasError && (
+      {hasError && fallback && (
+        <img src={fallback} alt={alt} width={width} height={height} className="w-full h-full object-cover" />
+      )}
+      {hasError && !fallback && (
         <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
           <div className="text-gray-500 text-center">
             <svg className="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

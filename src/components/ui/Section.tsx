@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 interface SectionProps {
   id: string;
@@ -63,17 +63,20 @@ export default function Section({
 }: SectionProps) {
   const SectionWrapper = animate ? motion.section : 'section';
   const ContentWrapper = animate ? motion.div : 'div';
+  const animationProps = (variants: Variants) =>
+    animate
+      ? {
+          variants,
+          initial: 'hidden',
+          whileInView: 'visible',
+          viewport: { once: true, amount: 0.3 }
+        }
+      : {};
 
   const sectionContent = (
     <>
       {(title || subtitle) && (
-        <ContentWrapper
-          className="text-center mb-12"
-          variants={animate ? itemVariants : undefined}
-          initial={animate ? "hidden" : undefined}
-          whileInView={animate ? "visible" : undefined}
-          viewport={animate ? { once: true, amount: 0.3 } : undefined}
-        >
+        <ContentWrapper className="text-center mb-12" {...animationProps(itemVariants)}>
           {title && (
             <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
               {title}
@@ -87,12 +90,7 @@ export default function Section({
         </ContentWrapper>
       )}
       
-      <ContentWrapper
-        variants={animate ? itemVariants : undefined}
-        initial={animate ? "hidden" : undefined}
-        whileInView={animate ? "visible" : undefined}
-        viewport={animate ? { once: true, amount: 0.3 } : undefined}
-      >
+      <ContentWrapper {...animationProps(itemVariants)}>
         {children}
       </ContentWrapper>
     </>
@@ -102,10 +100,7 @@ export default function Section({
     <SectionWrapper
       id={id}
       className={`${backgroundClasses[background]} ${paddingClasses[padding]} ${className}`}
-      variants={animate ? containerVariants : undefined}
-      initial={animate ? "hidden" : undefined}
-      whileInView={animate ? "visible" : undefined}
-      viewport={animate ? { once: true, amount: 0.3 } : undefined}
+      {...animationProps(containerVariants)}
     >
       {container ? (
         <div className="container mx-auto px-4">
