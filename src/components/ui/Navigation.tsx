@@ -77,6 +77,3 @@ export default function Navigation({
     </nav>
   );
 }
-
-// Re-export constants from separate file for Fast Refresh compatibility
-export { defaultNavigationItems, footerNavigationItems } from './constants/navigation'; 

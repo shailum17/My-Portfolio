@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import Navigation, { defaultNavigationItems } from '../ui/Navigation';
+import Navigation from '../ui/Navigation';
+import { defaultNavigationItems } from '../ui/constants/navigation';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);

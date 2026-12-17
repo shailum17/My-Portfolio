@@ -79,6 +79,3 @@ export default function ContactInfo({
     </div>
   );
 }
-
-// Re-export constants from separate file for Fast Refresh compatibility
-export { defaultContactDetails } from './constants/contactInfo'; 

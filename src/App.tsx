@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import HomePage from './pages/HomePage';
 import CustomCursor from './components/ui/CustomCursor';
@@ -12,33 +12,22 @@ import { useScrollTracking, useTimeTracking } from './utils/analytics';
 export default function App() {
   const { trackScrollDepth } = useScrollTracking();
   const { trackTimeOnPage } = useTimeTracking();
-  const startTimeRef = useRef<number>(Date.now());
-
-  // Memoize scroll handler to prevent recreation on every render
-  const handleScroll = useCallback(() => {
-    trackScrollDepth();
-  }, [trackScrollDepth]);
-
-  // Memoize beforeunload handler
-  const handleBeforeUnload = useCallback(() => {
-    trackTimeOnPage(startTimeRef.current);
-  }, [trackTimeOnPage]);
 
   useEffect(() => {
-    // Initialize enhanced performance monitoring
+    const startTime = Date.now();
+    const recordTimeOnPage = () => trackTimeOnPage(startTime);
+
     initPerformanceMonitoring();
+    window.addEventListener('scroll', trackScrollDepth, { passive: true });
+    window.addEventListener('beforeunload', recordTimeOnPage);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    // Cleanup on unmount
     return () => {
       cleanupPerformanceMonitoring();
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      trackTimeOnPage(startTimeRef.current);
+      window.removeEventListener('scroll', trackScrollDepth);
+      window.removeEventListener('beforeunload', recordTimeOnPage);
+      recordTimeOnPage();
     };
-  }, []); // Remove dependencies to prevent re-running
+  }, [trackScrollDepth, trackTimeOnPage]);
 
   return (
     <ErrorBoundary>

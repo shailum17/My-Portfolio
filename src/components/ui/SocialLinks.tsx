@@ -56,6 +56,3 @@ export default function SocialLinks({
     </div>
   );
 }
-
-// Re-export constants from separate file for Fast Refresh compatibility
-export { defaultSocialLinks, extendedSocialLinks } from './constants/socialLinks'; 

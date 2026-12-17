@@ -1,5 +1,6 @@
-import { extendedSocialLinks } from '../ui/SocialLinks';
-import ContactInfo, { defaultContactDetails } from '../ui/ContactInfo';
+import ContactInfo from '../ui/ContactInfo';
+import { defaultContactDetails } from '../ui/constants/contactInfo';
+import { extendedSocialLinks } from '../ui/constants/socialLinks';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
