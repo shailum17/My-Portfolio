@@ -16,9 +16,9 @@
     "analyze": "vite build --mode analyze",
     "build:analyze": "npm run analyze",
     "build:prod": "npm run build",
-    "performance": "npm run build && lighthouse http://localhost:4173 --output=html --output-path=./lighthouse-report.html",
+    "performance": "npm run build && node scripts/performance.mjs",
     "audit": "npm audit && npm run lint && npm run format:check",
-    "optimize": "npm run build:prod && npm run performance"
+    "optimize": "npm run performance"
   },
   "dependencies": {
     "@types/node": "^20.10.5",
@@ -47,6 +47,7 @@
     "@typescript-eslint/parser": "^8.38.0",
     "@vitejs/plugin-react": "^4.0.0",
     "autoprefixer": "^10.4.21",
+    "chrome-launcher": "^1.2.3",
     "cssnano": "^7.1.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.8",
@@ -54,6 +55,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
+    "lighthouse": "^13.9.0",
     "patch-package": "^8.0.1",
     "postcss": "^8.4.38",
     "prettier": "^3.6.2",
