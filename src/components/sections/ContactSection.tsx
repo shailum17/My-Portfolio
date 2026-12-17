@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { config } from '../../config/env';
 import { defaultSocialLinks } from '../ui/constants/socialLinks';
 
+const contactEmail = 'shailendramourya17@gmail.com';
+
 export default function ContactSection() {
   const [form, setForm] = useState({ 
     firstName: '', 
@@ -15,7 +17,6 @@ export default function ContactSection() {
     phone: '', 
     message: '' 
   });
-  const [, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
@@ -68,41 +69,25 @@ export default function ContactSection() {
       
       logger.info('Email API response status:', response.status);
       
-      if (response.ok) {
-        await response.json();
-        logger.info('Email sent successfully');
-        
-        // Only show success if email was actually sent
-        setSubmitted(true);
-        setShowSuccessPopup(true);
-        setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
-        
-        // Track successful contact form submission
-        analytics.trackContactSubmit('email');
-        
-        // Auto-hide popup after 5 seconds
-        setTimeout(() => {
-          setShowSuccessPopup(false);
-        }, 5000);
-        
-        logger.info('Success message shown - email was sent');
-      } else {
-        let errorData;
-        try {
-          errorData = await response.json();
-        } catch {
-          errorData = { message: `HTTP ${response.status}: ${response.statusText}` };
-        }
-        logger.error('Email API error:', errorData);
-        
-        // Show error message to user
-        if (errorData.errors && Array.isArray(errorData.errors)) {
-          const errorMessages = errorData.errors.map((err: { msg: string }) => err.msg).join(', ');
-          setError(`Validation error: ${errorMessages}`);
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        logger.error('Contact submission was not confirmed', response.status);
+        const rejected = result?.success === false || (!response.ok && result?.success === undefined);
+        if (Array.isArray(result?.errors) && result.errors.length) {
+          const messages = result.errors.map((err: { msg: string }) => err.msg).join(', ');
+          setError(`Validation error: ${messages}`);
+        } else if (rejected && typeof result?.message === 'string' && result.message.trim()) {
+          setError(result.message);
         } else {
-          setError(errorData.message || 'Failed to send message. Please try again.');
+          setError('We could not confirm that your message was sent. Please try again later.');
         }
+        return;
       }
+
+      setShowSuccessPopup(true);
+      setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
+      analytics.trackContactSubmit('email');
+      setTimeout(() => setShowSuccessPopup(false), 5000);
     } catch (validationError: unknown) {
       if (validationError instanceof z.ZodError) {
         setError('Please check your input and try again');
@@ -133,7 +118,7 @@ export default function ContactSection() {
         </svg>
       ),
       label: 'Email',
-      value: 'shailendramourya17@gmail.com'
+      value: contactEmail
     },
     {
       icon: (
@@ -238,11 +223,15 @@ export default function ContactSection() {
 
             {error && (
               <motion.div
+                role="alert"
                 className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
                 <p className="text-red-800">{error}</p>
+                <a href={`mailto:${contactEmail}`} className="text-blue-700 underline">
+                  Email me directly
+                </a>
               </motion.div>
             )}
 

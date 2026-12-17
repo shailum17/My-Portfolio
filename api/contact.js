@@ -77,14 +77,11 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Check if email is configured
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      if (isDev) {
-        console.log('Email not configured');
-      }
-      return res.status(200).json({
-        success: true,
-        message: 'Thank you for your message! I will get back to you soon.'
+    if (!process.env.EMAIL_USER?.trim() || !process.env.EMAIL_PASS?.trim()) {
+      console.error('Contact form unavailable: email credentials are missing.');
+      return res.status(503).json({
+        success: false,
+        message: 'The contact form is temporarily unavailable. Your message was not sent.'
       });
     }
 
