@@ -22,13 +22,23 @@ npm install
 
 ### 2. Environment Configuration
 
-Copy the example environment file and configure your settings:
+From the `backend` directory, create a local `.env` file if you don't already have one.
 
-```bash
-cp env.example .env
+**PowerShell**
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -Destination .env }
 ```
 
-Edit `.env` with your configuration:
+**Bash**
+
+```bash
+cp -n env.example .env
+```
+
+Git tracks `env.example`. Keep its email fields empty. Enter credentials only in the ignored `backend/.env` file for local development or in your hosting provider's environment settings for deployment.
+
+**Example local configuration**
 
 ```env
 # Server Configuration
@@ -47,11 +57,11 @@ EMAIL_PASS=your-app-password
 
 For Gmail, you need to use an App Password instead of your regular password:
 
-1. Go to your [Google Account settings](https://myaccount.google.com/)
-2. Enable **2-Factor Authentication** if not already enabled
-3. Go to **Security** > **App passwords**
-4. Generate a new app password for "Mail"
-5. Use that password in your `.env` file
+1. Enable 2-Step Verification on the sending account.
+2. Create a dedicated password in [Google App Passwords](https://myaccount.google.com/apppasswords).
+3. Set `EMAIL_USER` to the sending address and `EMAIL_PASS` to the app password.
+
+If an app password has been committed to Git, revoke it in Google App Passwords and replace it wherever the app runs. Removing it from the current file leaves earlier commits intact.
 
 ### 4. Start the Server
 

@@ -25,7 +25,6 @@ out/
 .env.production.local
 .env.*.local
 backend/.env
-backend/env.example
 
 # IDE and Editor files
 .vscode/
