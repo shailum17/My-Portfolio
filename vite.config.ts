@@ -5,7 +5,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 import { imagetools } from 'vite-imagetools'
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
   plugins: [
     react(),
     imagetools({
@@ -28,8 +28,8 @@ export default defineConfig({
         return new URLSearchParams()
       },
     }),
-    visualizer({
-      filename: 'dist/stats.html',
+    command === 'build' && mode === 'analyze' && visualizer({
+      filename: 'build/stats.html',
       open: false,
       gzipSize: true,
       brotliSize: true,
@@ -118,4 +118,4 @@ export default defineConfig({
     target: 'es2015',
     legalComments: 'none',
   },
-}) 
+}))

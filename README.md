@@ -47,7 +47,8 @@ This is a personal portfolio website built with React, Vite, and Tailwind CSS. I
 ## Available Scripts
 
 *   `npm run dev`: Starts the development server.
-*   `npm run build`: Builds the application for production.
+*   `npm run build` and `npm run build:prod` each create a production build in `dist/`.
+*   `npm run analyze` and `npm run build:analyze` each build once and write a bundle size report to `build/stats.html`. Open that file in a browser to explore the bundle. The report stays outside `dist/`.
 *   `npm run preview`: Previews the production build locally.
 *   `npm run lint`: Lints the codebase for errors.
 *   `npm run format`: Formats the code with Prettier.
