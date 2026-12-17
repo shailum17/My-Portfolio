@@ -99,7 +99,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    host: true,
+    host: 'localhost',
     open: true,
     headers: {
       'X-Frame-Options': 'DENY',
@@ -112,7 +112,7 @@ export default defineConfig({
   },
   preview: {
     port: 4173,
-    host: true,
+    host: 'localhost',
   },
   esbuild: {
     target: 'es2015',
