@@ -1,8 +1,16 @@
-# Shailendra Mourya · Developer portfolio
+# My Portfolio
 
-[Visit my portfolio](https://shailum1712.vercel.app/) · [Verify my credentials on Credly](https://www.credly.com/users/shailendra-mourya)
+This is a personal portfolio website built with React, Vite, and Tailwind CSS. It showcases the owner's skills, experience, projects, and publications.
 
-I built this site to bring my software projects, cybersecurity training and publications together. The frontend uses React and Vite, with Tailwind CSS for layout and Framer Motion and GSAP for animation. The contact form sends messages through an Express backend using Resend.
+## Features
+
+*   **Hero Section:** A welcoming introduction.
+*   **About Me:** A section to describe yourself.
+*   **Skills:** Showcase your skills and technologies you work with.
+*   **Experience:** Detail your work experience.
+*   **Projects:** Display your personal and professional projects.
+*   **Publications:** List your publications and articles.
+*   **Contact:** A form to get in touch.
 
 ## Technologies Used
 
@@ -21,8 +29,8 @@ I built this site to bring my software projects, cybersecurity training and publ
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/shailum17/My-Portfolio.git
-    cd My-Portfolio
+    git clone https://github.com/your-username/my-shailendra.git
+    cd my-shailendra
     ```
 
 2.  **Install dependencies:**
