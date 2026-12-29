@@ -7,7 +7,7 @@ import OptimizedImage from "../ui/OptimizedImage";
 
 const typingPhrases = [
   "Cybersecurity Enthusiast ",
-  "Web Developer",
+  "Software Developer",
   "Programmer"
 ];
 
@@ -107,7 +107,7 @@ export default function HeroSection() {
             transition={{ duration: 1, delay: 0.2 }}
           >
             <OptimizedImage
-              src="/assets/Landing_page.png"
+              src="/assets/LandingPage.png"
               alt="Portfolio Landing Page"
               width={384}
               height={384}

@@ -4,7 +4,7 @@ const DYNAMIC_CACHE = 'dynamic-v2';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/assets/Landing_page.png',
+  '/assets/LandingPage.png',
   '/assets/Resume.pdf',
   '/assets/video.mp4',
   '/favicon.ico',

@@ -4,7 +4,7 @@
 export const preloadCriticalResources = () => {
   const criticalResources = [
     '/assets/video.mp4',
-    '/assets/Landing_page.png',
+    '/assets/LandingPage.png',
     '/assets/education/bg.png'
   ];
 
