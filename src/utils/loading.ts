@@ -30,9 +30,6 @@ export const addResourceHints = () => {
   const hints = [
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-    { rel: 'preconnect', href: 'https://api.iconify.design' },
-    { rel: 'preconnect', href: 'https://www.svgrepo.com' },
-    { rel: 'preconnect', href: 'https://img.icons8.com' },
     { rel: 'preconnect', href: 'https://va.vercel-scripts.com' },
   ];
 

@@ -9,13 +9,16 @@
 /* Marquee Content */
 .marquee-content {
   display: flex;
-  gap: 4rem;
-  width: fit-content;
+  /* Each half must fill the viewport for the 50% slide to loop seamlessly. */
+  min-width: 200%;
+  width: max-content;
+  justify-content: space-around;
 }
 
 /* Marquee Item */
 .marquee-item {
   flex-shrink: 0;
+  margin-inline: clamp(1rem, 3vw, 2rem);
   transition: transform 0.3s ease;
   cursor: pointer;
 }
@@ -57,38 +60,22 @@
   animation-play-state: paused;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
+@media (prefers-reduced-motion: reduce) {
   .marquee-content {
-    gap: 3rem;
+    animation: none;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
   }
-  
-  .marquee-item .w-16 {
-    width: 3rem !important;
-    height: 3rem !important;
-  }
-  
-  .marquee-item img,
-  .marquee-item > div > div {
-    width: 3rem !important;
-    height: 3rem !important;
-  }
-}
 
-@media (max-width: 640px) {
-  .marquee-content {
-    gap: 2rem;
+  .marquee-item {
+    margin: 0;
   }
-  
-  .marquee-item .w-16 {
-    width: 2.5rem !important;
-    height: 2.5rem !important;
-  }
-  
-  .marquee-item img,
-  .marquee-item > div > div {
-    width: 2.5rem !important;
-    height: 2.5rem !important;
+
+  .marquee-item[aria-hidden='true'] {
+    display: none;
   }
 }
 
