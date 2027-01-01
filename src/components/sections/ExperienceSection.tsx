@@ -1,30 +1,34 @@
-import timelineData from '../../data/timelineData';
+import education from '../../data/timelineData';
+import useScrollTimeline from '../../hooks/useScrollTimeline';
 import TimelineItem from '../ui/TimelineItem';
-import LazyLoader from '../ui/LazyLoader';
+import '../../styles/education.css';
 
 export default function ExperienceSection() {
+  const sectionRef = useScrollTimeline();
 
   return (
-    <section id="education" className="relative py-20 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <h2 className="text-4xl font-extrabold mb-12 text-center text-dark">Education</h2>
-        <div className="relative max-w-2xl mx-auto">
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20 rounded" />
-          {timelineData.map((item, index) => (
-            <LazyLoader
+    <section
+      ref={sectionRef}
+      id="education"
+      aria-labelledby="education-title"
+      className="timeline-section bg-slate-50"
+    >
+      <div className="timeline-stage px-4 py-16 sm:py-20">
+        <h2
+          id="education-title"
+          className="text-center text-4xl font-extrabold text-dark"
+        >
+          Education
+        </h2>
+        <ol className="education-timeline">
+          {education.map((item, index) => (
+            <TimelineItem
               key={item.id}
-              delay={index * 200}
-              fallback={
-                <div className="w-full h-32 bg-gradient-to-r from-gray-200 to-gray-300 animate-pulse rounded-lg mb-8" />
-              }
-            >
-              <TimelineItem
-                item={item}
-                position={index % 2 === 0 ? 'left' : 'right'}
-              />
-            </LazyLoader>
+              item={item}
+              hasNext={index < education.length - 1}
+            />
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

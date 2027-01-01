@@ -9,8 +9,9 @@ export default function Footer() {
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
+    { id: 'education', label: 'Education' },
+    { id: 'internships', label: 'Internship/Experience' },
     { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
     { id: 'publications', label: 'Publications' },
     { id: 'contact', label: 'Contact' }
   ];

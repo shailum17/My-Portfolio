@@ -56,7 +56,8 @@
   pointer-events: none;
 }
 
-.internship-bend::before {
+.internship-bend::before,
+.internship-arc {
   content: '';
   position: absolute;
   inset: calc(var(--stroke) / -2);
@@ -69,6 +70,20 @@
   clip-path: inset(0 0 50%);
 }
 
+.internship-bend::before {
+  border-color: #e2e8f0;
+}
+
+/* Draw from left to right, reflecting the top arc for the lower bends. */
+.internship-arc {
+  --origin: 270deg;
+  clip-path: inset(0 0 50%);
+}
+
+.internship-stop:nth-child(odd) .internship-arc {
+  transform: scaleY(-1);
+}
+
 .internship-stop:first-child .internship-bend::after,
 .internship-stop:last-child .internship-bend::after {
   content: '';
@@ -79,7 +94,7 @@
   left: 0;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(white 30%, var(--accent) 34%);
+  background: radial-gradient(white 30%, transparent 34%) var(--accent);
 }
 
 .internship-stop:last-child .internship-bend::after {
@@ -98,7 +113,7 @@
     0 6px 18px #0f172a15,
     0 2px 4px #0f172a0a;
   transition:
-    transform 200ms ease,
+    scale 260ms ease,
     border-color 200ms ease;
 }
 
@@ -113,7 +128,7 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   display: grid;
   place-items: center;
   width: clamp(2.25rem, 3.3vw, 2.875rem);
@@ -188,7 +203,7 @@
 
 .internship-stop:has(.internship-caption button:is(:hover, :focus-visible))
   .internship-logo {
-  transform: scale(1.05);
+  scale: 1.05;
   border-color: var(--accent);
 }
 
@@ -243,6 +258,15 @@ body:has(.internship-detail[open]) {
     clip-path: inset(0 0 0 50%);
   }
 
+  .internship-arc {
+    --origin: 0deg;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .internship-stop:nth-child(odd) .internship-arc {
+    transform: scaleX(-1);
+  }
+
   .internship-stop:first-child .internship-bend::after {
     top: 0;
     left: 50%;
@@ -286,5 +310,33 @@ body:has(.internship-detail[open]) {
     inset: 0;
     transform: none;
     aspect-ratio: auto;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .internship-arc {
+    mask-image: conic-gradient(
+      from var(--origin),
+      black calc(var(--draw, 1) * 180deg),
+      transparent 0
+    );
+  }
+
+  .internship-stop:first-child .internship-bend::after,
+  .internship-stop:last-child .internship-bend::after {
+    background-color: color-mix(
+      in srgb,
+      var(--accent) var(--arrival, 100%),
+      #e2e8f0
+    );
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .internship-logo,
+  .internship-number,
+  .internship-caption {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

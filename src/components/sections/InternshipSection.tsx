@@ -1,6 +1,7 @@
 import { ArrowUpRight, Briefcase, MapPin, Plus, X } from 'lucide-react';
 import { useRef } from 'react';
 import { internships, type Internship } from '../../data/experienceData';
+import useScrollTimeline from '../../hooks/useScrollTimeline';
 import '../../styles/internships.css';
 
 function InternshipStop({
@@ -16,6 +17,7 @@ function InternshipStop({
   return (
     <li className="internship-stop">
       <div className="internship-bend" aria-hidden="true">
+        <span className="internship-arc" />
         <span className="internship-logo">
           {item.image && <img src={item.image} alt="" />}
         </span>
@@ -33,7 +35,7 @@ function InternshipStop({
             onClick={() => dialog.current?.showModal()}
           >
             {item.shortName ?? item.company}
-            <span className="sr-only"> internship details</span>
+            <span className="sr-only"> role details</span>
             <Plus aria-hidden="true" size={16} strokeWidth={2.5} />
           </button>
         </h3>
@@ -52,7 +54,7 @@ function InternshipStop({
           <button
             type="button"
             className="absolute top-3 right-3 grid h-11 w-11 place-items-center rounded-full text-slate-600 hover:bg-slate-100"
-            aria-label="Close internship details"
+            aria-label="Close role details"
             onClick={() => dialog.current?.close()}
           >
             <X aria-hidden="true" size={20} />
@@ -100,23 +102,28 @@ function InternshipStop({
 }
 
 export default function InternshipSection() {
+  const sectionRef = useScrollTimeline();
+
   return (
     <section
+      ref={sectionRef}
       id="internships"
       aria-labelledby="internships-title"
-      className="bg-white py-16 sm:py-20"
+      className="timeline-section bg-white"
     >
-      <h2
-        id="internships-title"
-        className="text-center text-4xl font-extrabold text-dark"
-      >
-        Internships
-      </h2>
-      <ol className="internship-route">
-        {internships.map((item, index) => (
-          <InternshipStop key={item.id} item={item} number={index + 1} />
-        ))}
-      </ol>
+      <div className="timeline-stage py-16 sm:py-20">
+        <h2
+          id="internships-title"
+          className="text-center text-[clamp(1.5rem,7.7vw,2.25rem)] font-extrabold text-dark"
+        >
+          Internship/Experience
+        </h2>
+        <ol className="internship-route">
+          {internships.map((item, index) => (
+            <InternshipStop key={item.id} item={item} number={index + 1} />
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

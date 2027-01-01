@@ -16,7 +16,7 @@ export default function Header() {
           setIsScrolled(window.scrollY > 50);
           
           // Determine which section is currently in view
-          const sections = ['hero', 'about', 'skills', 'experience', 'internships', 'projects', 'publications', 'certifications', 'contact'];
+          const sections = ['hero', 'about', 'skills', 'education', 'internships', 'projects', 'publications', 'certifications', 'contact'];
           const scrollPosition = window.scrollY + 100; // Offset for header height
           
           for (let i = sections.length - 1; i >= 0; i--) {
@@ -65,7 +65,7 @@ export default function Header() {
           textColor: 'text-gray-800',
           mobileBg: 'bg-gray-50/95'
         };
-      case 'experience':
+      case 'education':
         return {
           background: 'bg-white/90 backdrop-blur-md',
           textColor: 'text-gray-800',
@@ -134,6 +134,8 @@ export default function Header() {
           {/* Mobile menu button */}
           <div className="md:hidden">
             <button
+              aria-label="Toggle navigation"
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`${styles.textColor} hover:text-blue-600 transition-colors duration-200`}
             >
@@ -155,6 +157,7 @@ export default function Header() {
               <Navigation 
                 items={defaultNavigationItems}
                 variant="mobile"
+                onNavigate={() => setIsMobileMenuOpen(false)}
                 itemClassName={styles.textColor}
                 activeItem={currentSection}
               />

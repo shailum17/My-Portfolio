@@ -14,6 +14,7 @@ interface NavigationProps {
   className?: string;
   itemClassName?: string;
   activeItem?: string;
+  onNavigate?: () => void;
 }
 
 const variantClasses = {
@@ -36,7 +37,8 @@ export default function Navigation({
   variant = 'header', 
   className = '',
   itemClassName = '',
-  activeItem 
+  activeItem,
+  onNavigate,
 }: NavigationProps) {
   const handleItemClick = (item: NavigationItem) => {
     if (item.onClick) {
@@ -52,6 +54,7 @@ export default function Navigation({
         });
       }
     }
+    onNavigate?.();
   };
 
   return (
@@ -59,6 +62,8 @@ export default function Navigation({
       {items.map((item) => (
         <div key={item.id} className="relative group">
           <button
+            aria-label={item.label}
+            aria-current={activeItem === item.id ? 'location' : undefined}
             onClick={() => handleItemClick(item)}
             className={`${variantClasses[variant].item} ${itemClassName} ${
               activeItem === item.id ? 'text-blue-600' : ''

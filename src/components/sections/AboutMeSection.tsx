@@ -151,7 +151,7 @@ export default function AboutMeSection() {
               className="text-base md:text-[17px] text-gray-700 font-sans"
               variants={itemVariants}
             >
-              I&apos;m Shailendra Mourya, a versatile and driven Computer Science undergraduate with hands-on experience in full-stack web development, graphic design, and foundational knowledge in cybersecurity. I&apos;m passionate about using technology to build secure, user-friendly, and visually engaging digital solutions.
+              I&apos;m Shailendra Mourya, a versatile and driven Computer Science graduate with hands-on experience in full-stack web development, graphic design, and foundational knowledge in cybersecurity. I&apos;m passionate about using technology to build secure, user-friendly, and visually engaging digital solutions.
             </motion.p>
             <motion.p 
               className="text-base md:text-[17px] text-gray-700 font-sans"
